@@ -1,11 +1,63 @@
+@use "styles/variables" as *;
+@use "styles/reset" as *;
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@media  (max-width: $breakpoint-sm){
+    .hide-moblie {
+        display: none !important;
+    }
 }
 
-body {
-    font-family:  var(--font-family);
-    background-color: #f8f9fa;
+@media (min-width: $breakpoint-sm) {
+    .hide-desktop {
+        display: none !important;
+    }
+}
+
+.p-button {
+    background-color: $blue-base;
+    border-color: $blue-base;
+
+    &:hover {
+        background-color: $blue-dark;
+        border-color: $blue-dark;
+    }
+}
+
+.p-datatable {
+    .p-datatable-header {
+        background-color: $gray-600;
+        border-color: $gray-500;
+    }
+
+    .p-datatable-thead > tr > th {
+        background-color: $blue-light;
+        color: white;
+    }
+}
+
+.badge-open {
+    background-color: $feedback-open;
+    color: white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+}
+
+.badge-progress {
+    background-color: $feedback-progress;
+    color: white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+}
+
+.badge-done {
+    background-color: $feedback-done;
+    color: white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
 }
