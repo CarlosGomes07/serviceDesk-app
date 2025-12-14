@@ -1,0 +1,199 @@
+<div class="ticket-list-container">
+  
+  <div class="page-header">
+    <div class="header-content">
+      <h2 class="page-title">
+        <i class="pi pi-list"></i>
+        Lista de Chamados
+      </h2>
+      <p class="page-subtitle">Gerencie todos os chamados de serviços</p>
+    </div>
+  </div>
+
+  <div class="search-filter-bar">
+    <div class="search-box">
+      <i class="pi pi-search search-icon"></i>
+      <input 
+        type="text" 
+        pInputText 
+        placeholder="Busque o chamado..." 
+        class="search-input"
+        [(ngModel)]="searchTerm"
+        (input)="filterTickets()">
+      <span class="search-results" *ngIf="searchTerm">
+        {{ticketsFiltrados.length}} resultado(s)
+      </span>
+    </div>
+    
+    <div class="status-filter-wrapper">
+      <p-select 
+        [options]="statusOptions" 
+        [(ngModel)]="selectedStatus" 
+        placeholder="Filtrar por Status"
+        (onChange)="filterTickets()"
+        [showClear]="true"
+        styleClass="status-dropdown"
+        optionLabel="label"
+        optionValue="value">
+        <ng-template let-option pTemplate="item">
+          <div class="status-option">
+            <span class="status-dot" [style.background-color]="getStatusColor(option.value)"></span>
+            <span>{{option.label}}</span>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <p-table 
+      #dt
+      [value]="ticketsFiltrados" 
+      [paginator]="true" 
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 25, 50, 100]"
+      [loading]="loading"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} chamados"
+      responsiveLayout="scroll"
+      [globalFilterFields]="['id', 'titulo', 'descricao', 'categoria']"
+      styleClass="custom-table">
+      
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="id" style="width: 100px;">
+            <div class="header-cell">
+              <span>ID</span>
+              <p-sortIcon field="id"></p-sortIcon>
+            </div>
+          </th>
+          
+          <th pSortableColumn="titulo" style="min-width: 250px;">
+            <div class="header-cell">
+              <span>Título</span>
+              <p-sortIcon field="titulo"></p-sortIcon>
+            </div>
+          </th>
+          
+          <th pSortableColumn="descricao" class="hide-mobile" style="min-width: 300px;">
+            <div class="header-cell">
+              <span>Descrição</span>
+            </div>
+          </th>
+          
+          <th pSortableColumn="categoria" style="width: 150px;">
+            <div class="header-cell">
+              <span>Categoria</span>
+              <p-sortIcon field="categoria"></p-sortIcon>
+            </div>
+          </th>
+          
+          <th pSortableColumn="status" style="width: 160px;">
+            <div class="header-cell">
+              <span>Status</span>
+              <p-sortIcon field="status"></p-sortIcon>
+            </div>
+          </th>
+          
+          <th class="hide-mobile" style="width: 140px;">
+            <div class="header-cell">
+              <span>Data Abertura</span>
+            </div>
+          </th>
+          
+          <th style="width: 120px; text-align: center;">
+            <div class="header-cell center">
+              <span>Ações</span>
+            </div>
+          </th>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="body" let-ticket>
+        <tr class="table-row">
+          <td>
+            <span class="ticket-id">#{{ticket.id}}</span>
+          </td>
+          
+          <td>
+            <div class="titulo-cell">
+              <strong class="titulo-text">{{ticket.titulo}}</strong>
+            </div>
+          </td>
+          
+          <td class="hide-mobile">
+            <span class="descricao-text">{{ticket.descricao}}</span>
+          </td>
+          
+          <td>
+            <span class="categoria-badge">
+              <i [class]="getCategoriaIcon(ticket.categoria)"></i>
+              <span>{{ticket.categoria}}</span>
+            </span>
+          </td>
+          
+          <td>
+            <div class="status-badge" [ngClass]="'status-' + ticket.status">
+              <i [class]="getStatusIcon(ticket.status)"></i>
+              <span>{{getStatusLabel(ticket.status)}}</span>
+            </div>
+          </td>
+          
+          <td class="hide-mobile">
+            <span class="data-text">
+              <i class="pi pi-calendar"></i>
+              {{ticket.dataAbertura | date:'dd/MM/yyyy'}}
+            </span>
+          </td>
+          
+          <td>
+            <div class="action-buttons">
+              <button 
+                pButton 
+                icon="pi pi-eye" 
+                class="p-button-rounded p-button-text action-btn view-btn"
+                pTooltip="Visualizar Chamado"
+                tooltipPosition="top">
+              </button>
+              <button 
+                pButton 
+                icon="pi pi-pencil" 
+                class="p-button-rounded p-button-text action-btn edit-btn"
+                pTooltip="Editar Chamado"
+                tooltipPosition="top">
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <i class="pi pi-inbox"></i>
+              </div>
+              <h3 class="empty-title">Nenhum chamado encontrado</h3>
+              <p class="empty-description">
+                {{searchTerm ? 'Tente ajustar sua pesquisa ou filtros' : 'Não há chamados cadastrados no momento'}}
+              </p>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="paginatorleft">
+        <span class="paginator-info">
+          Total: <strong>{{tickets.length}}</strong> chamados
+        </span>
+      </ng-template>
+      
+      <ng-template pTemplate="paginatorright">
+        <span class="paginator-dropdown-label">Linhas por página:</span>
+      </ng-template>
+      
+    </p-table>
+  </div>
+  
+</div>

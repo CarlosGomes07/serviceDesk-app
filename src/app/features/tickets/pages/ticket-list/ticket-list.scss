@@ -1,0 +1,531 @@
+@use "../../../../../styles/variables.scss" as *;
+
+.ticket-list-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-lg;
+  background-color: $gray-600;
+  min-height: calc(100vh - 80px);
+  
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-lg $spacing-md;
+  }
+}
+
+.page-header {
+  margin-bottom: $spacing-xl;
+  
+  .header-content {
+    .page-title {
+      font-size: 2.25rem;
+      color: $gray-100;
+      font-weight: $font-weight-bold;
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      margin: 0 0 $spacing-sm 0;
+      line-height: 1.2;
+      
+      i {
+        color: $blue-base;
+        font-size: 2rem;
+      }
+      
+      @media (max-width: $breakpoint-sm) {
+        font-size: 1.75rem;
+        
+        i {
+          font-size: 1.5rem;
+        }
+      }
+    }
+    
+    .page-subtitle {
+      color: $gray-300;
+      font-size: $font-size-base;
+      margin: 0;
+      padding-left: 3rem;
+      
+      @media (max-width: $breakpoint-sm) {
+        padding-left: 2.5rem;
+      }
+    }
+  }
+}
+
+.search-filter-bar {
+  background: white;
+  padding: $spacing-lg;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-md;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+  
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-box {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    
+    .search-icon {
+      position: absolute;
+      left: $spacing-md;
+      color: $gray-300;
+      font-size: $font-size-lg;
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: $spacing-md $spacing-md $spacing-md 3rem;
+      border: 2px solid $gray-500;
+      border-radius: $border-radius-md;
+      font-size: $font-size-base;
+      transition: all $transition-base;
+      background-color: $gray-600;
+      
+      &:hover {
+        border-color: $gray-400;
+      }
+      
+      &:focus {
+        outline: none;
+        border-color: $blue-base;
+        background-color: white;
+        box-shadow: 0 0 0 4px rgba($blue-base, 0.1);
+      }
+      
+      &::placeholder {
+        color: $gray-300;
+      }
+    }
+    
+    .search-results {
+      position: absolute;
+      right: $spacing-md;
+      color: $gray-300;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      background-color: $gray-600;
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $border-radius-sm;
+    }
+  }
+  
+  .status-filter-wrapper {
+    min-width: 240px;
+    
+    @media (max-width: $breakpoint-md) {
+      width: 100%;
+    }
+  }
+}
+
+::ng-deep {
+  .status-option {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+  }
+  
+  .status-dropdown {
+    width: 100%;
+    
+    .p-dropdown {
+      border: 2px solid $gray-500;
+      
+      &:hover {
+        border-color: $gray-400;
+      }
+      
+      &:not(.p-disabled).p-focus {
+        border-color: $blue-base;
+        box-shadow: 0 0 0 4px rgba($blue-base, 0.1);
+      }
+    }
+  }
+}
+
+.table-card {
+  background: white;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-md;
+  overflow: hidden;
+}
+
+::ng-deep {
+  
+  .custom-table {
+    
+    .p-datatable-thead > tr > th {
+      background-color: white;
+      color: $gray-100;
+      font-weight: $font-weight-bold;
+      font-size: $font-size-sm;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: $spacing-lg $spacing-md;
+      border-bottom: 2px solid $gray-500;
+      
+      .header-cell {
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+        
+        &.center {
+          justify-content: center;
+        }
+      }
+    }
+    
+    .p-datatable-tbody > tr > td {
+      padding: $spacing-lg $spacing-md;
+      border-bottom: 1px solid $gray-500;
+      color: $gray-200;
+      font-size: $font-size-base;
+      vertical-align: middle;
+      background-color: white;
+    }
+    
+    .p-datatable-tbody > tr {
+      transition: all $transition-fast;
+      cursor: pointer;
+      
+      &:hover {
+        background-color: rgba($blue-light, 0.08) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba($blue-base, 0.08);
+      }
+      
+      &:last-child td {
+        border-bottom: none;
+      }
+    }
+    
+    .p-datatable-tbody > tr:nth-child(even) {
+      background-color: white !important;
+    }
+    
+    .p-paginator {
+      background: white;
+      border-top: 2px solid $gray-500;
+      padding: $spacing-lg;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+      
+      .paginator-info {
+        color: $gray-300;
+        font-size: $font-size-sm;
+        
+        strong {
+          color: $blue-base;
+          font-weight: $font-weight-bold;
+        }
+      }
+      
+      .p-paginator-current {
+        color: $gray-300;
+        font-size: $font-size-sm;
+        margin: 0 auto;
+      }
+      
+      .paginator-dropdown-label {
+        color: $gray-300;
+        font-size: $font-size-sm;
+        margin-right: $spacing-sm;
+      }
+      
+      .p-paginator-first,
+      .p-paginator-prev,
+      .p-paginator-next,
+      .p-paginator-last {
+        min-width: 40px;
+        height: 40px;
+        border-radius: $border-radius-md;
+        color: $gray-300;
+        transition: all $transition-base;
+        
+        &:not(.p-disabled):hover {
+          background-color: rgba($blue-base, 0.1);
+          color: $blue-base;
+        }
+        
+        &.p-disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+      }
+      
+      .p-paginator-pages {
+        display: flex;
+        gap: $spacing-xs;
+        
+        .p-paginator-page {
+          min-width: 40px;
+          height: 40px;
+          border-radius: $border-radius-md;
+          color: $gray-300;
+          font-weight: $font-weight-medium;
+          transition: all $transition-base;
+          
+          &:hover {
+            background-color: rgba($blue-base, 0.1);
+            color: $blue-base;
+          }
+          
+          &.p-highlight {
+            background-color: $blue-base;
+            color: white;
+            font-weight: $font-weight-bold;
+            box-shadow: $box-shadow-sm;
+          }
+        }
+      }
+      
+      .p-dropdown {
+        border-color: $gray-500;
+        
+        &:hover {
+          border-color: $blue-base;
+        }
+      }
+    }
+    
+    .p-datatable-loading-overlay {
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+  }
+}
+
+.ticket-id {
+  font-weight: $font-weight-bold;
+  color: $blue-base;
+  font-family: 'Courier New', monospace;
+  font-size: $font-size-base;
+}
+
+.titulo-cell {
+  .titulo-text {
+    color: $gray-100;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-base;
+    line-height: 1.4;
+  }
+}
+
+.descricao-text {
+  color: $gray-300;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  display: block;
+  max-width: 400px;
+}
+
+.categoria-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs $spacing-sm;
+  background-color: $gray-600;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $gray-200;
+  border: 1px solid $gray-500;
+  
+  i {
+    color: $blue-base;
+    font-size: $font-size-base;
+  }
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-md $spacing-md;
+  border-radius: $border-radius-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.5px;
+  min-width: 130px;
+ 
+  transition: all $transition-base;
+  
+  i {
+    font-size: $font-size-sm;
+  }
+  
+  &.status-open {
+    background-color: rgba($feedback-open, 0.1);
+    color: $feedback-open;
+    border: none;
+    
+    i {
+      color: $feedback-open;
+    }
+  }
+  
+  &.status-progress {
+    background-color: rgba($feedback-progress, 0.1);
+    color: $feedback-progress;
+    border: none;
+    
+    i {
+      color: $feedback-progress;
+    }
+  }
+  
+  &.status-done {
+    background-color: rgba($feedback-done, 0.1);
+    color: $feedback-done;
+    border: none;
+    
+    i {
+      color: $feedback-done;
+    }
+  }
+}
+
+.data-text {
+  color: $gray-300;
+  font-size: $font-size-sm;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  
+  i {
+    color: $gray-400;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: $spacing-xs;
+  justify-content: center;
+  
+  .action-btn {
+    width: 36px;
+    height: 36px;
+    transition: all $transition-base;
+    
+    &.view-btn {
+      color: $blue-base;
+      
+      &:hover {
+        background-color: rgba($blue-base, 0.1);
+        transform: scale(1.1);
+      }
+    }
+    
+    &.edit-btn {
+      color: $gray-300;
+      
+      &:hover {
+        background-color: rgba($gray-300, 0.1);
+        color: $gray-100;
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-2xl $spacing-xl;
+  
+  .empty-icon {
+    margin-bottom: $spacing-lg;
+    
+    i {
+      font-size: 4rem;
+      color: $gray-400;
+      opacity: 0.5;
+    }
+  }
+  
+  .empty-title {
+    font-size: $font-size-xl;
+    color: $gray-100;
+    margin: 0 0 $spacing-sm 0;
+    font-weight: $font-weight-semibold;
+  }
+  
+  .empty-description {
+    color: $gray-300;
+    font-size: $font-size-base;
+    margin: 0;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .hide-mobile {
+    display: none !important;
+  }
+  
+  .ticket-list-container {
+    padding: $spacing-md $spacing-sm;
+  }
+  
+  .search-filter-bar {
+    padding: $spacing-md;
+  }
+  
+  ::ng-deep {
+    .custom-table {
+      .p-datatable-thead > tr > th,
+      .p-datatable-tbody > tr > td {
+        padding: $spacing-md $spacing-sm;
+      }
+    }
+    
+    .p-paginator {
+      padding: $spacing-md;
+      
+      .p-paginator-current {
+        order: -1;
+        width: 100%;
+        text-align: center;
+        margin-bottom: $spacing-sm;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .page-header {
+    .header-content {
+      .page-title {
+        font-size: 1.5rem;
+      }
+      
+      .page-subtitle {
+        font-size: $font-size-sm;
+      }
+    }
+  }
+  
+  .status-badge {
+    min-width: 100px;
+    font-size: 0.65rem;
+    padding: $spacing-xs $spacing-sm;
+  }
+}
