@@ -1,0 +1,5 @@
+[
+  { "label": "Baixa", "value": "baixa" },
+  { "label": "Média", "value": "media" },
+  { "label": "Alta", "value": "alta" }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "titulo": "Problema no computador da sala 203",
+    "descricao": "O computador não está ligando. Já tentei verificar os cabos mas nada funcionou.",
+    "categoria": "Hardware",
+    "status": "open",
+    "dataAbertura": "2024-01-15",
+    "prioridade": "alta"
+  },
+  {
+    "id": 2,
+    "titulo": "Instalação de software Office",
+    "descricao": "Preciso do pacote Office instalado no meu notebook para trabalhar nos relatórios.",
+    "categoria": "Software",
+    "status": "progress",
+    "dataAbertura": "2024-01-14",
+    "prioridade": "media"
+  },
+  {
+    "id": 3,
+    "titulo": "Sem acesso à internet",
+    "descricao": "Não consigo acessar a internet. O cabo está conectado mas não há conexão.",
+    "categoria": "Rede",
+    "status": "open",
+    "dataAbertura": "2024-01-16",
+    "prioridade": "alta"
+  },
+  {
+    "id": 4,
+    "titulo": "Impressora não imprime.",
+    "descricao": "A impressora do setor financeiro não está imprimindo.",
+    "categoria": "Hardware",
+    "status": "done",
+    "dataAbertura": "2024-01-10",
+    "prioridade": "baixa"
+  },
+  {
+    "id": 5,
+    "titulo": "Solicitação de novo mouse",
+    "descricao": "O mouse da estação de trabalho está com defeito no clique duplo.",
+    "categoria": "Hardware",
+    "status": "open",
+    "dataAbertura": "2024-01-17",
+    "prioridade": "baixa"
+  },
+  {
+    "id": 6,
+    "titulo": "Atualização do sistema operacional",
+    "descricao": "Necessário atualizar o Windows para a última versão disponível.",
+    "categoria": "Software",
+    "status": "progress",
+    "dataAbertura": "2024-01-13",
+    "prioridade": "media"
+  },
+  {
+    "id": 7,
+    "titulo": "Configuração de VPN",
+    "descricao": "Preciso configurar acesso VPN para trabalho remoto.",
+    "categoria": "Rede",
+    "status": "done",
+    "dataAbertura": "2024-01-08",
+    "prioridade": "alta"
+  }
+]

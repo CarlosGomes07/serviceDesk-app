@@ -1,0 +1,7 @@
+[
+  { "label": "Hardware", "value": "Hardware" },
+  { "label": "Software", "value": "Software" },
+  { "label": "Rede", "value": "Rede" },
+  { "label": "E-mail", "value": "E-mail" },
+  { "label": "Telefonia", "value": "Telefonia" }
+]
