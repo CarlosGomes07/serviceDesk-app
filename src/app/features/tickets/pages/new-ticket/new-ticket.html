@@ -1,0 +1,77 @@
+<div class="new-ticket-container p-card">
+  <h2 class="p-card-title">Novo Chamado</h2>
+
+  <form #form="ngForm" (ngSubmit)="onSubmit()" class="p-fluid">
+        <div class="p-field">
+            <label for="titulo">Título</label>
+            <input
+                id="titulo"
+                pInputText
+                name="titulo"
+                [(ngModel)]="ticket.titulo"
+                placeholder="Digite o título do chamado"
+                required
+            />
+        </div>
+
+        <div class="p-field">
+            <label for="descricao"> Descrição </label>
+            <textarea
+                id="descricao"
+                name="descricao"
+                [(ngModel)]="ticket.descricao"
+                rows="5"
+                autoResize="true"
+                placeholder="Descreva o problema ou solicitação"
+                required
+            >
+            </textarea>
+        </div>
+
+        <div class="p-field">
+            <label for="categoria"> Categoria </label>
+            <p-select
+                id="categoria"
+                name="categoria"
+                [options]="categorias"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Selecione a categoria"
+                [(ngModel)]="ticket.categoria"
+                required
+            >
+            </p-select>
+        </div>
+
+        <div class="p-field">
+            <label for="prioridade"> Prioridade </label>
+            <p-select
+                id="prioridade"
+                name="prioridade"
+                [options]="prioridades"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Selecione a prioridade"
+                [(ngModel)]="ticket.prioridade"
+                required
+            >
+            </p-select>
+        </div>
+
+        <div class="form-actions p-mt-3">
+            <button
+                pButton
+                type="submit"
+                label="Criar Chamado"
+                icon="pi pi-check"
+                class="p-button-success"
+                [loading]="loading"
+                [disabled]="form.invalid"
+                [routerLink]="['/chamados']"
+            >
+            </button>
+        </div>
+  </form>
+
+  <p-toast></p-toast>
+</div>
