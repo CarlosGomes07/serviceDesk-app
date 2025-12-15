@@ -1,25 +1,11 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-
-import { TicketListComponent } from './pages/ticket-list/ticket-list';
-import { NewTicketComponent } from './pages/new-ticket/new-ticket';
-
-const routes: Routes = [
-  {
-    path: '',
-    component: TicketListComponent
-  },
-  {
-    path: 'new',
-    component: NewTicketComponent
-  }
-];
+import { TicketsRoutingModule } from './tickets-routing-module';
 
 @NgModule({
   imports: [
-    RouterModule.forChild(routes),
-    TicketListComponent,
-    NewTicketComponent
+    TicketsRoutingModule
   ]
 })
-export class TicketsModule { }
+export class TicketsModule {
+  
+}

@@ -43,6 +43,7 @@
         border: 1px solid $gray-500;
         padding: $spacing-sm $spacing-md;
         font-size: $font-size-base;
+        color: $gray-200;
         transition: border-color $transition-base, box-shadow $transition-base, background-color $transition-base;
 
         &:focus {

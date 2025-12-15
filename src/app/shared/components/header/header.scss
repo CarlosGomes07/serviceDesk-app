@@ -1,75 +1,109 @@
 @use "../../../../styles/variables" as *;
 
 .header {
-    background: linear-gradient(135deg, $blue-dark 0%, $blue-base 100%);
-    box-shadow: $box-shadow-md;
-    top: 0;
-    z-index: $z-index-sticky;
-
-    .header-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: $spacing-md $spacing-xl;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
-        @media (max-width: $breakpoint-sm) {
-            flex-direction: column;
-            gap: $spacing-md;
-            padding: $spacing-md;
-        }
+  background: linear-gradient(135deg, $blue-dark 0%, $blue-base 100%);
+  box-shadow: $box-shadow-lg;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  
+  .header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: $spacing-md $spacing-xl;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    @media (max-width: $breakpoint-sm) {
+      flex-direction: column;
+      gap: $spacing-md;
+      padding: $spacing-md;
     }
-
-    .header-brand {
-        display: flex;
-        align-items: center;
-        gap: $spacing-md;
-
-        h1 {
-            color: $gray-600;
-            font-size: $font-size-2xl;
-            font-weight: $font-weight-bold;
-            margin: 0;
-        }
+  }
+  
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    
+    .logo-circle {
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      
+      i {
+        font-size: 1.5rem;
+        color: white;
+      }
     }
-
-    .header-nav {
-        display: flex;
-        gap: $spacing-md;
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: $spacing-sm;
-            padding: $spacing-sm $spacing-lg;
-            color: $gray-600;
-            text-decoration: none;
-            border-radius: $border-radius-md;
-            transition: all $transition-base;
-            font-weight: $font-weight-medium;
-
-            &:hover {
-                background-color:$blue-base;
-                transform: translateY(-2px);
-            }
-
-            &.active {
-                background-color: $gray-300;
-                font-weight: $font-weight-semibold;
-            }
-
-            i {
-                font-size: $font-size-lg;
-            }
-
-            @media (max-width: $breakpoint-sm) {
-                padding: $spacing-sm;
-
-                span {
-                    display: none;
-                }
-            }
-        }
+    
+    h1 {
+      color: white;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      margin: 0;
+      letter-spacing: -0.5px;
+      
+      @media (max-width: $breakpoint-sm) {
+        font-size: $font-size-xl;
+      }
     }
+  }
+  
+  .header-nav {
+    display: flex;
+    gap: $spacing-sm;
+    
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      padding: $spacing-sm $spacing-lg;
+      color: white;
+      text-decoration: none;
+      border-radius: $border-radius-md;
+      transition: all $transition-base;
+      font-weight: $font-weight-medium;
+      font-size: $font-size-base;
+      border: 1px solid transparent;
+      
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+      }
+      
+      &.active {
+        background-color: rgba(255, 255, 255, 0.15);
+        font-weight: $font-weight-semibold;
+      }
+      
+      &.nav-link-primary {
+        background-color: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.3);
+        
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.35);
+        }
+      }
+      
+      i {
+        font-size: $font-size-lg;
+      }
+      
+      @media (max-width: $breakpoint-sm) {
+        padding: $spacing-sm $spacing-md;
+        font-size: $font-size-sm;
+        
+        span {
+          display: none;
+        }
+      }
+    }
+  }
 }
